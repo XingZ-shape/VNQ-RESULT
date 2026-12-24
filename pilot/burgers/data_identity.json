@@ -1,0 +1,13 @@
+{
+  "pde": "burgers",
+  "protocol_hash": "b02ca5d58967dd04011e660e48c1da04ece464930e43c7204e44277afc4f0143",
+  "data_config": {
+    "calibration_points": 4096,
+    "boundary_times": 512,
+    "initial_points": 512,
+    "validation_points": 8192,
+    "calibration_seed": 1007,
+    "validation_seed": 2007,
+    "batch_seed": 7
+  }
+}
