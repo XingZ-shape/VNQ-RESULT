@@ -1,0 +1,211 @@
+{
+  "origin": "Regenerated synthetic inputs from the published equation definitions and sampling routines",
+  "source": "https://github.com/XingZ-shape/VNQ-WORK/tree/0abe7909e75e094c901eba371dd61ddc4f4153cc",
+  "torch": "2.1.0+cu118",
+  "device": "cuda",
+  "dtype": "float32",
+  "sampling": {
+    "scope": "Independent input export. Random draws can differ from the original training and calibration runs.",
+    "seed_per_equation": 7,
+    "fixed_validation": {
+      "function": "scripts.new_paradigm_search.fixed_validation_sets",
+      "seed": 12345,
+      "interior_loss": 4096,
+      "interior_pde": 8192,
+      "boundary": 2048
+    },
+    "export_draw_order": [
+      "fixed_validation (RNG restored)",
+      "training batch 1",
+      "VNQ sensitivity",
+      "VNQ calibration batches 1-500",
+      "evaluation interior and boundary"
+    ],
+    "training": {
+      "sampler": "sample_interior, sample_boundary_times",
+      "interior": 1024,
+      "boundary": 256,
+      "saved_batch": 1,
+      "resampling": "fresh draws at every optimization step"
+    },
+    "vnq_sensitivity": {
+      "sampler": "pcjc_sample_interior, pcjc_sample_boundary",
+      "interior": 192,
+      "boundary": 96
+    },
+    "vnq_calibration": {
+      "sampler": "sample_interior, pcjc_sample_interior, pcjc_sample_boundary",
+      "batches": 500,
+      "interior_per_batch": 1024,
+      "physics_interior_per_batch": 192,
+      "physics_boundary_per_batch": 96,
+      "axis_0": "batch, with length 1 for shared deterministic points"
+    },
+    "evaluation": {
+      "sampler": "sample_interior, sample_boundary_times",
+      "interior": 4096,
+      "boundary": 512,
+      "grid": "evaluation_points, ij indexing, endpoints included, stored as coordinate axes"
+    }
+  },
+  "variables": {
+    "train_target": "Analytic label at train_interior for supervised training",
+    "validation_target": "Analytic label at validation_interior_loss",
+    "forcing": "Prescribed source at the corresponding interior or grid points",
+    "initial_value": "Prescribed field at t=0 on the spatial grid for time-dependent equations",
+    "boundary_value": "Prescribed Dirichlet data at the corresponding boundary coordinates",
+    "permeability": "Darcy permeability at the corresponding input points",
+    "velocity": "Prescribed advection velocity in x,y order",
+    "physics_interior": "VNQ physics sampling points",
+    "physics_boundary": "VNQ boundary sampling points"
+  },
+  "equations": {
+    "burgers": {
+      "field": "u",
+      "parameters": {
+        "a": 1.0,
+        "nu": 0.02
+      },
+      "coordinates": [
+        "x",
+        "t"
+      ],
+      "grid_shape": [
+        256,
+        80
+      ],
+      "boundary_type": "periodic",
+      "boundary_coordinates": [
+        "t"
+      ],
+      "vnq_physics_sampling": "random",
+      "online_training_steps_default_sweep": 35000,
+      "paired_faces": {
+        "x": [
+          0,
+          1
+        ]
+      }
+    },
+    "heat": {
+      "field": "u",
+      "parameters": {
+        "kappa": 0.1
+      },
+      "coordinates": [
+        "x",
+        "t"
+      ],
+      "grid_shape": [
+        256,
+        80
+      ],
+      "boundary_type": "dirichlet",
+      "boundary_coordinates": [
+        "x",
+        "t"
+      ],
+      "vnq_physics_sampling": "deterministic",
+      "online_training_steps_default_sweep": 35000
+    },
+    "hjb": {
+      "field": "u",
+      "parameters": {
+        "nu": 0.05,
+        "gamma": 0.5
+      },
+      "coordinates": [
+        "x",
+        "t"
+      ],
+      "grid_shape": [
+        256,
+        80
+      ],
+      "boundary_type": "dirichlet",
+      "boundary_coordinates": [
+        "x",
+        "t"
+      ],
+      "vnq_physics_sampling": "deterministic",
+      "online_training_steps_default_sweep": 35000
+    },
+    "poisson": {
+      "field": "u",
+      "parameters": {
+        "kappa": 1.0
+      },
+      "coordinates": [
+        "x",
+        "y"
+      ],
+      "grid_shape": [
+        256,
+        128
+      ],
+      "boundary_type": "dirichlet",
+      "boundary_coordinates": [
+        "x",
+        "y"
+      ],
+      "vnq_physics_sampling": "deterministic",
+      "online_training_steps_default_sweep": 50000
+    },
+    "darcy2d": {
+      "field": "u",
+      "parameters": {
+        "permeability_scale": 0.5
+      },
+      "coordinates": [
+        "x",
+        "y"
+      ],
+      "grid_shape": [
+        256,
+        128
+      ],
+      "boundary_type": "dirichlet",
+      "boundary_coordinates": [
+        "x",
+        "y"
+      ],
+      "vnq_physics_sampling": "deterministic",
+      "online_training_steps_default_sweep": 35000
+    },
+    "navier_stokes2d": {
+      "field": "omega",
+      "parameters": {
+        "nu": 0.01,
+        "velocity_scale": 1.0
+      },
+      "coordinates": [
+        "x",
+        "y",
+        "t"
+      ],
+      "grid_shape": [
+        256,
+        128,
+        80
+      ],
+      "boundary_type": "periodic",
+      "boundary_coordinates": [
+        "x",
+        "y",
+        "t"
+      ],
+      "vnq_physics_sampling": "deterministic",
+      "online_training_steps_default_sweep": 35000,
+      "paired_faces": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      }
+    }
+  }
+}
